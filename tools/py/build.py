@@ -1,0 +1,146 @@
+"""Build patched ISO: python build.py [out.iso]"""
+import os, sys, json, glob, shutil, struct, re
+import kfont, unitxt, qscript, rel, iso, extract
+
+ROOT = kfont.ROOT
+W = os.path.join(ROOT, 'work')
+E = os.path.join(W, 'ext', 'files') + '/'
+
+
+def load_tr():
+    tr = {}
+    for p in sorted(glob.glob(os.path.join(W, 'tr_in', 'b*.json'))):
+        q = os.path.join(W, 'tr_out', os.path.basename(p))
+        if not os.path.exists(q):
+            continue
+        src = json.load(open(p, encoding='utf8'))
+        out = json.load(open(q, encoding='utf8'))
+        for it in src:
+            k = str(it['id'])
+            if k in out:
+                tr[it['ja']] = out[k]
+    fix = os.path.join(W, 'tr_fix.json')
+    if os.path.exists(fix):
+        tr.update(json.load(open(fix, encoding='utf8')))
+    return tr
+
+
+MISSING = []
+
+
+def make_enc(tr):
+    def enc(b):
+        try:
+            ja = b.decode('cp932')
+        except UnicodeDecodeError:
+            return None
+        if ja in tr:
+            return kfont.encode(tr[ja])
+        if re.search('[ぁ-んァ-ヶ一-龥]', ja):
+            MISSING.append(ja)
+        return None
+    return enc
+
+
+def build_files(tr):
+    files = {}
+    enc = make_enc(tr)
+    # charmap
+    allko = ''.join(tr.values())
+    chars = kfont.charmap(allko)
+    json.dump(chars, open(os.path.join(W, 'charmap.json'), 'w', encoding='utf8'), ensure_ascii=False)
+    kfont._MAP = None
+    print('glyphs', len(chars))
+    files['S18all04.fon'] = kfont.patch_font(open(E + 'S18all04.fon', 'rb').read(), chars)
+    # unitxt
+    u = unitxt.Unitxt(open(E + 'TextJapanese.pr2', 'rb').read(), open(E + 'TextJapanese.pr3', 'rb').read())
+    new = {}
+    for o, s in u.strings():
+        b = enc(s)
+        if b is not None:
+            new[o] = b
+    files['TextJapanese.pr2'], files['TextJapanese.pr3'] = u.build(new)
+    # REL
+    for f in extract.REL_FILES:
+        r = rel.Rel(open(E + f, 'rb').read())
+        nm = {}
+        for o in r.strs:
+            b = enc(r.get(o))
+            if b is not None:
+                nm[o] = b
+        files[f] = r.build(nm)
+    # quest title list (fixed records)
+    d = bytearray(open(E + 'QtOffTitleList_j.rel', 'rb').read())
+    for rec in extract.title_records():
+        for (o, n, b) in rec:
+            nb = enc(b)
+            if nb is not None:
+                assert len(nb) < n, ('title too long', nb)
+                d[o:o + n] = nb + b'\0' * (n - len(nb))
+    files['QtOffTitleList_j.rel'] = bytes(d)
+    # scripts
+    for f in extract.QUEST_ORDER:
+        s = qscript.Script(open(E + f, 'rb').read(), v2='quest58' in f)
+        hdr = [enc(b) for b in s.header_texts()]
+        nw = [enc(t) for t in s.texts()]
+        files[f] = s.build(hdr, nw)
+    # DOL in place
+    d = bytearray(open(E + 'PsoV3.dol', 'rb').read())
+    for a, n, t in extract.dol_strings():
+        nb = enc(t)
+        if nb is not None:
+            assert len(nb) <= n, ('dol too long', t.decode('cp932'))
+            d[a:a + n] = nb + b'\0' * (n - len(nb))
+    files['PsoV3.dol'] = bytes(d)
+    # symbol chat presets (0x58-byte records, text at +6, max 0x16 bytes)
+    d = bytearray(open(E + 'symbolchat.dat', 'rb').read())
+    for i, t in enumerate(['안녕하세요', '잘 가요', '만세!', '으앙~', '화났어!', '도와줘!']):
+        b = kfont.encode(t)
+        assert len(b) < 0x16, t
+        o = i * 0x58 + 6
+        d[o:o + 0x16] = b + bytes(0x16 - len(b))
+    files['symbolchat.dat'] = bytes(d)
+    # textures
+    try:
+        import tex2 as textures
+        files.update(textures.build_all())
+    except ImportError:
+        pass
+    # movies with Korean captions (work/mvsub.py)
+    mv = os.path.join(W, 'mvout')
+    if os.path.isdir(mv):
+        for n in sorted(os.listdir(mv)):
+            files[n] = open(os.path.join(mv, n), 'rb').read()
+    # GSL archives contain copies of map scripts etc.
+    import gsl
+    for g in sorted(os.listdir(E)):
+        if g.lower().endswith('.gsl'):
+            nd = gsl.rebuild(open(E + g, 'rb').read(), files)
+            if nd is not None:
+                print('gsl', g)
+                files[g] = nd
+    return files
+
+
+def main():
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(W, 'patched.iso')
+    tr = load_tr()
+    print('translations', len(tr))
+    files = build_files(tr)
+    if MISSING:
+        u = sorted(set(MISSING))
+        print('MISSING translations:', len(u))
+        json.dump(u, open(os.path.join(W, 'missing.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=0)
+    shutil.copyfile(os.path.join(W, 'orig.iso'), out)
+    I = iso.ISO(out)
+    ex = [x for x in os.environ.get('EXCLUDE', '').split(',') if x]
+    for p, data in files.items():
+        if any(p.startswith(x) for x in ex):
+            continue
+        I.replace(p, data)
+    I.close()
+    print('wrote', out, len(files), 'files')
+
+
+if __name__ == '__main__':
+    main()

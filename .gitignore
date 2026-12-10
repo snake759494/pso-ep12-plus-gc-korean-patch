@@ -1,0 +1,25 @@
+# 게임 원본·산출물 (배포하지 않음)
+*.iso
+*.rvz
+*.xdelta
+*.bin
+*.dol
+*.vid
+*.viv
+work/
+
+# 글꼴·외부 실행 파일
+*.ttf
+*.otf
+*.exe
+fonts/
+tools/Dolphin/
+tools/ext_src/
+
+# 파이썬
+__pycache__/
+*.pyc
+*.sfd
+*.prs
+*.gvm
+*.GVM

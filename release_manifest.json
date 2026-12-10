@@ -1,0 +1,16 @@
+{
+ "version": "v1.5",
+ "date": "2026-12-10",
+ "game": "Phantasy Star Online Episode I & II Plus (Japan) (Rev 5) / GPOJ8P / GameCube (ISO)",
+ "asset": "PSO_EP12Plus_KR_v1.5.xdelta",
+ "asset_size": 140691794,
+ "asset_sha256": "bca1cd0eaf1764434d68aa1b2554fc9d0798a81b0bf0300ef29df800d7af48cb",
+ "xdelta_options": "xdelta3 -e -0 -S none (no compression)",
+ "source_iso_size": 1459978240,
+ "source_iso_md5": "23384e9d3dd6e28dba39231660d1fcad",
+ "source_rvz_md5": "d7e1ac6ecaeea57dc1b3c8bfcc886348",
+ "output_iso_size": 1459978240,
+ "output_iso_md5": "9bc4277595513d5924a42ce03579164e",
+ "output_iso_sha1": "746bbb809105f09de11c46ad2227702215642e25",
+ "output_iso_sha256": "72951b5f4b5909629599d02e697c6860830eac31cc44fd2d53f784e5e7ca5ad6"
+}
