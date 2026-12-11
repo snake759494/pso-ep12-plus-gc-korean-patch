@@ -186,3 +186,5 @@ if __name__ == '__main__':
     name, out = sys.argv[1], sys.argv[2]
     pv = [int(x) for x in sys.argv[3:]]
     process(name, None if out == '-' else out, set(pv))
+# NOTE: after encoding, append original Sofdec trailer (000001b7 + "SFV..." + 000001b7):
+#   the game waits for the sequence end code to finish the movie.

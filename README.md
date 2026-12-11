@@ -8,13 +8,13 @@ GameCube 일본판 **판타지 스타 온라인 에피소드 1&2 플러스(PHANT
 - **동영상:** 오프닝 동영상의 일본어 자막 7장면을 지우고 한국어 자막을 같은 위치·크기·페이드 타이밍으로 입혔습니다(서울한강체).
 - **로고:** 타이틀·엔딩·동영상의 로고는 원본(가타카나 포함)을 그대로 두고, 아래 빈 공간에 작은 한국어 부제 "판타지 스타 온라인"을 넣었습니다.
 
-현재 배포판은 **v1.5 (2026-12-10)**입니다.
+현재 배포판은 **v1.6 (2026-12-11)**입니다.
 
 [패치 다운로드](https://github.com/snake759494/pso-ep12-plus-gc-korean-patch/releases/latest) · [기술 설명](docs/TECHNICAL.md) · [재빌드](docs/BUILD.md) · [변경 기록](CHANGELOG.md) · [권리 안내](RIGHTS.md)
 
 ![오프닝 동영상 자막](docs/images/01_movie.png)
 
-릴리즈에 첨부한 파일은 한글패치 **PSO_EP12Plus_KR_v1.5.xdelta** 하나입니다.
+릴리즈에 첨부한 파일은 한글패치 **PSO_EP12Plus_KR_v1.6.xdelta** 하나입니다.
 
 저장소에는 제작 소스와 한국어 번역만 공개합니다. 다음 파일은 넣지 않았습니다.
 - 원본 디스크 이미지와 패치를 적용한 디스크 이미지
@@ -38,12 +38,12 @@ GitHub가 자동으로 만드는 Source code ZIP/TAR는 저장소 소스를 압�
 | 원본 형식 | 수정되지 않은 일본판 GameCube 디스크 ISO (1,459,978,240 바이트) |
 | **원본 ISO MD5** | `23384e9d3dd6e28dba39231660d1fcad` |
 | (참고) RVZ로 받은 경우 RVZ MD5 | `d7e1ac6ecaeea57dc1b3c8bfcc886348` |
-| xdelta 파일 크기 | 140,691,794 바이트 |
-| xdelta SHA-256 | `bca1cd0eaf1764434d68aa1b2554fc9d0798a81b0bf0300ef29df800d7af48cb` |
+| xdelta 파일 크기 | 140,691,806 바이트 |
+| xdelta SHA-256 | `f3a6d6454f865a70e76c4565b525c859080242f7e807585bba9fcc36e8fff5e2` |
 | 적용 결과 ISO 크기 | 1,459,978,240 바이트 |
-| 적용 결과 ISO MD5 | `9bc4277595513d5924a42ce03579164e` |
-| 적용 결과 ISO SHA-1 | `746bbb809105f09de11c46ad2227702215642e25` |
-| 적용 결과 ISO SHA-256 | `72951b5f4b5909629599d02e697c6860830eac31cc44fd2d53f784e5e7ca5ad6` |
+| 적용 결과 ISO MD5 | `72224636bf196ef93867cb83810f63d9` |
+| 적용 결과 ISO SHA-1 | `7cbff2679d5d581424cafc6bee4bfe77b59f32ef` |
+| 적용 결과 ISO SHA-256 | `b8d64405a5a744fd5d315e73a40b295e6cafefca77b8208ecd00666a420e777e` |
 
 원본 게임 파일은 사용자가 직접 준비해야 합니다.
 
@@ -70,7 +70,7 @@ Get-FileHash -Algorithm MD5 -LiteralPath '.\Phantasy Star Online Episode I & II 
 
 ### 3. xdelta UI로 적용
 
-1. 릴리즈에서 `PSO_EP12Plus_KR_v1.5.xdelta`를 받습니다.
+1. 릴리즈에서 `PSO_EP12Plus_KR_v1.6.xdelta`를 받습니다.
 2. xdelta3 패치를 지원하는 도구에서 **Apply Patch** 기능을 엽니다.
 3. **Patch**에는 xdelta 파일을, **Source File**에는 해시가 일치하는 원본 `.iso`를 선택합니다.
 4. **Output File**에는 새 파일 이름을 지정합니다(예: `Phantasy Star Online Episode I & II Plus (Japan) (Korean).iso`).
@@ -80,7 +80,7 @@ xdelta는 호환성을 위해 압축 없이 만들었습니다. xdelta 자체는
 ### 명령줄로 적용
 
 ```powershell
-.\xdelta3.exe -d -s '.\Phantasy Star Online Episode I & II Plus (Japan).iso' '.\PSO_EP12Plus_KR_v1.5.xdelta' '.\Phantasy Star Online Episode I & II Plus (Japan) (Korean).iso'
+.\xdelta3.exe -d -s '.\Phantasy Star Online Episode I & II Plus (Japan).iso' '.\PSO_EP12Plus_KR_v1.6.xdelta' '.\Phantasy Star Online Episode I & II Plus (Japan) (Korean).iso'
 ```
 
 ### 4. 게임 실행
@@ -106,7 +106,7 @@ Dolphin에서 바로 실행하면 됩니다. 메뉴의 **오프라인 게임**�
 ## 알려진 한계
 
 - Dolphin에서 타이틀, 모드·캐릭터·에피소드 선택, 마을·총독실·체크룸·헌터즈 길드, 라그올 숲 지역 1 전투, 무기점·도구점·감정사, 옵션, 에피소드 2 라보를 확인했습니다. 처음부터 끝까지 이어서 플레이하지는 않았습니다.
-- 오프닝 동영상 자막은 영상 프레임을 디코딩해 확인했습니다. 에뮬레이터 화면 캡처로는 동영상 재생 화면이 찍히지 않아 실제 재생 화면 확인은 하지 못했습니다.
+- 오프닝 동영상 자막은 영상 프레임을 디코딩해 확인했습니다. 에뮬레이터 화면 캡처로는 동영상 재생 화면이 찍히지 않아 자막이 나오는 장면 자체는 캡처하지 못했고, 동영상이 끝까지 재생된 뒤 타이틀로 돌아와 게임이 정상 진행되는 것은 확인했습니다.
 - 공식 온라인 서버는 종료되었습니다. 온라인 관련 문구도 번역했지만 접속 동작은 확인하지 않았습니다.
 - 실기 GameCube에서의 동작은 확인하지 못했습니다.
 
