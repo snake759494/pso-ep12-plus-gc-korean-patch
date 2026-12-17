@@ -6,7 +6,7 @@ class MBI(ctypes.Structure):
     _fields_=[('BaseAddress',ctypes.c_void_p),('AllocationBase',ctypes.c_void_p),('AllocationProtect',W.DWORD),('pad',W.DWORD),('RegionSize',ctypes.c_size_t),('State',W.DWORD),('Protect',W.DWORD),('Type',W.DWORD),('pad2',W.DWORD)]
 CACHE=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','work','membase.txt')
 def pid():
-    o=subprocess.run(['tasklist','/FI','IMAGENAME eq Dolphin.exe','/FO','CSV','/NH'],capture_output=True,text=True).stdout
+    o=subprocess.run(['tasklist','/FI','IMAGENAME eq Dolphin-pso.exe','/FO','CSV','/NH'],capture_output=True,text=True).stdout
     return int(o.split('","')[1])
 P=pid();h=k.OpenProcess(0x1F0FFF,False,P)
 def rd(a,n):

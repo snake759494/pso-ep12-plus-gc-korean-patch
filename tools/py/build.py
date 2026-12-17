@@ -42,6 +42,34 @@ def make_enc(tr):
     return enc
 
 
+def tweak_dol(d):
+    """optional gameplay tweaks (issue #1): new mag starts with POW 5 instead of DEF 5,
+    rare enemy chance 1/500 -> 1/10"""
+    h = struct.unpack('>18I18I18I', d[:216])
+
+    def off(va):
+        for i in range(18):
+            if h[36 + i] and h[18 + i] <= va < h[18 + i] + h[36 + i]:
+                return h[i] + va - h[18 + i]
+
+    def w(va, old, new):
+        o = off(va)
+        assert struct.unpack_from('>I', d, o)[0] == old, hex(va)
+        struct.pack_into('>I', d, o, new)
+    w(0x8011451C, 0xB0030004, 0xB0A30004)  # DEF: sth r0 -> sth r5 (0)
+    w(0x80114530, 0xB0A30006, 0xB0030006)  # POW: sth r5 -> sth r0 (500)
+    r, t = struct.unpack('>2I', struct.pack('>2f', 0.002, 0.1))
+    for va in (0x805DA2D8, 0x805DA68C, 0x805DA6F4, 0x805DAE4C, 0x805DEE48):
+        w(va, r, t)
+    # starting inventories of the 12 classes (little endian: DEF, POW, DEX, MIND)
+    a = bytes.fromhex('02000500f40100000000 0000ffffffff28000012')
+    b = bytes.fromhex('020005000000f4010000 0000ffffffff28000012')
+    for i in range(12):
+        o = off(0x80448C3C + i * 0x8C)
+        assert d[o:o + len(a)] == a, i
+        d[o:o + len(a)] = b
+
+
 def build_files(tr):
     files = {}
     enc = make_enc(tr)
@@ -91,6 +119,8 @@ def build_files(tr):
         if nb is not None:
             assert len(nb) <= n, ('dol too long', t.decode('cp932'))
             d[a:a + n] = nb + b'\0' * (n - len(nb))
+    if os.environ.get('TWEAK') == '1':
+        tweak_dol(d)
     files['PsoV3.dol'] = bytes(d)
     # symbol chat presets (0x58-byte records, text at +6, max 0x16 bytes)
     d = bytearray(open(E + 'symbolchat.dat', 'rb').read())

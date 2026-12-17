@@ -1,16 +1,24 @@
 {
- "version": "v1.6",
- "date": "2026-12-11",
+ "version": "v1.7",
+ "date": "2026-12-18",
  "game": "Phantasy Star Online Episode I & II Plus (Japan) (Rev 5) / GPOJ8P / GameCube (ISO)",
- "asset": "PSO_EP12Plus_KR_v1.6.xdelta",
- "asset_size": 140691806,
- "asset_sha256": "f3a6d6454f865a70e76c4565b525c859080242f7e807585bba9fcc36e8fff5e2",
+ "asset": "PSO_EP12Plus_KR_v1.7.xdelta",
+ "asset_size": 140692021,
+ "asset_sha256": "87ac3494d0efc001e0cd89c8d46b8aff5e2f8a5ef429a47ba090eb93a3028c59",
  "xdelta_options": "xdelta3 -e -0 -S none (no compression)",
  "source_iso_size": 1459978240,
  "source_iso_md5": "23384e9d3dd6e28dba39231660d1fcad",
  "source_rvz_md5": "d7e1ac6ecaeea57dc1b3c8bfcc886348",
  "output_iso_size": 1459978240,
- "output_iso_md5": "72224636bf196ef93867cb83810f63d9",
- "output_iso_sha1": "7cbff2679d5d581424cafc6bee4bfe77b59f32ef",
- "output_iso_sha256": "b8d64405a5a744fd5d315e73a40b295e6cafefca77b8208ecd00666a420e777e"
+ "output_iso_md5": "1adeb00d2bc085aa315274bd77d2c437",
+ "output_iso_sha1": "0e629f157a625e61793c2a667f3090502d6238cf",
+ "output_iso_sha256": "7d9ee80dd67d94a2617ec86d60e990832497351020104793b300a80299b5da27",
+ "optional_tweak": {
+  "asset": "PSO_EP12Plus_KR_v1.7_Tweak.xdelta",
+  "asset_size": 140692292,
+  "asset_sha256": "be2de3b344b3379f6656994f3d722b394d4b1b89ae07da13d565009e2df8584d",
+  "output_iso_md5": "87295b97d58a714114d0250e82983920",
+  "output_iso_sha1": "e24e67cc39acdf27f8ca9459e8bf1e26d696f07d",
+  "output_iso_sha256": "acaa2fc41abe93c16dde6e6116956331d25323fec99ddffeef77ba60d8ab2389"
+ }
 }

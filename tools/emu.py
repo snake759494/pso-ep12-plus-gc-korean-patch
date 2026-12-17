@@ -8,7 +8,7 @@ import sys, os, socket, subprocess, time, ctypes
 from ctypes import wintypes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOL = os.path.join(ROOT, 'tools', 'Dolphin', 'Dolphin.exe')
+DOL = os.path.join(ROOT, 'tools', 'Dolphin', 'Dolphin-pso.exe')
 user32 = ctypes.windll.user32
 gdi32 = ctypes.windll.gdi32
 
@@ -24,7 +24,7 @@ def cmd(lines):
 def find_windows():
     res = []
     pids = set()
-    out = subprocess.run(['tasklist', '/FI', 'IMAGENAME eq Dolphin.exe', '/FO', 'CSV', '/NH'], capture_output=True, text=True).stdout
+    out = subprocess.run(['tasklist', '/FI', 'IMAGENAME eq Dolphin-pso.exe', '/FO', 'CSV', '/NH'], capture_output=True, text=True).stdout
     for line in out.splitlines():
         p = line.split('","')
         if len(p) > 1:
@@ -53,7 +53,7 @@ def shot(path):
     for _ in range(40):
         fs = glob.glob(os.path.join(d, '*.png'))
         if fs:
-            time.sleep(0.3); shutil.move(fs[0], path); return
+            time.sleep(0.6); shutil.move(fs[0], path); return
         time.sleep(0.1)
     shot_window(path)
 
@@ -97,7 +97,7 @@ def stop():
         cmd(['quit'])
     except Exception:
         pass
-    subprocess.run(['taskkill', '/IM', 'Dolphin.exe', '/F'], capture_output=True)
+    subprocess.run(['taskkill', '/IM', 'Dolphin-pso.exe', '/F'], capture_output=True)
 
 
 if __name__ == '__main__':
