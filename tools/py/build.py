@@ -43,8 +43,10 @@ def make_enc(tr):
 
 
 def tweak_dol(d):
-    """optional gameplay tweaks (issue #1): new mag starts with POW 5 instead of DEF 5,
-    rare enemy chance 1/500 -> 1/10"""
+    """optional gameplay tweaks
+    issue #1: new mag starts with POW 5 instead of DEF 5, rare enemy chance 1/500 -> 1/10
+    issue #2: 7 mag feeds per round instead of 3, EP1 credits play ENDING_LALA.adx
+    (the tekker part of issue #2 is tweak_judge)"""
     h = struct.unpack('>18I18I18I', d[:216])
 
     def off(va):
@@ -68,6 +70,25 @@ def tweak_dol(d):
         o = off(0x80448C3C + i * 0x8C)
         assert d[o:o + len(a)] == a, i
         d[o:o + len(a)] = b
+    # feeding is disabled when (feeds in this round - 1) >= 2.0; the constant has no other user
+    # and 0x805DB2B0 is the count a mag starts with after loading (= wait for the first round)
+    for va in (0x805DDD60, 0x805DB2B0):
+        w(va, *struct.unpack('>2I', struct.pack('>2f', 2.0, 6.0)))
+    # TEnding: load the string address of ENDING_LALA.adx, written over an unused debug name
+    o = off(0x804388FC)
+    assert d[o:o + 16] == b'API_SENDPENDING\0'
+    d[o:o + 16] = b'ENDING_LALA.adx\0'
+    w(0x8008C6A4, 0x38639638, 0x386388FC)
+
+
+def tweak_judge():
+    """issue #2: the tekker always gives +10% (row = delta index, chance, chance; 5 rows x 10 section IDs)"""
+    d = bytearray(open(E + 'JudgeItem.rel', 'rb').read())
+    for i in range(50):
+        o = 0x12C + i * 3
+        assert d[o] == (10, 9, 5, 1, 0)[i % 5], hex(o)
+        d[o + 1] = d[o + 2] = 100 if d[o] == 10 else 0
+    return bytes(d)
 
 
 def build_files(tr):
@@ -121,6 +142,7 @@ def build_files(tr):
             d[a:a + n] = nb + b'\0' * (n - len(nb))
     if os.environ.get('TWEAK') == '1':
         tweak_dol(d)
+        files['JudgeItem.rel'] = tweak_judge()
     files['PsoV3.dol'] = bytes(d)
     # symbol chat presets (0x58-byte records, text at +6, max 0x16 bytes)
     d = bytearray(open(E + 'symbolchat.dat', 'rb').read())

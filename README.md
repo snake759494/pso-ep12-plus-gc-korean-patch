@@ -8,7 +8,7 @@ GameCube 일본판 **판타지 스타 온라인 에피소드 1&2 플러스(PHANT
 - **동영상:** 오프닝 동영상의 일본어 자막 7장면을 지우고 한국어 자막을 같은 위치·크기·페이드 타이밍으로 입혔습니다(서울한강체).
 - **로고:** 타이틀·엔딩·동영상의 로고는 원본(가타카나 포함)을 그대로 두고, 아래 빈 공간에 작은 한국어 부제 "판타지 스타 온라인"을 넣었습니다.
 
-현재 배포판은 **v1.7 (2026-12-18)**입니다.
+현재 배포판은 **v1.8 (2026-12-22)**입니다.
 
 [패치 다운로드](https://github.com/snake759494/pso-ep12-plus-gc-korean-patch/releases/latest) · [기술 설명](docs/TECHNICAL.md) · [재빌드](docs/BUILD.md) · [변경 기록](CHANGELOG.md) · [권리 안내](RIGHTS.md)
 
@@ -16,10 +16,13 @@ GameCube 일본판 **판타지 스타 온라인 에피소드 1&2 플러스(PHANT
 
 릴리즈에는 파일이 두 개 있습니다. **둘 중 하나만** 원본 ISO에 적용하세요.
 
-- **PSO_EP12Plus_KR_v1.7.xdelta**: 한글패치. 게임 밸런스는 원본 그대로입니다. 보통은 이 파일을 받으면 됩니다.
-- **PSO_EP12Plus_KR_v1.7_Tweak.xdelta**: 한글패치 + 선택형 조정판. 아래 두 가지가 원본과 다릅니다.
+- **PSO_EP12Plus_KR_v1.8.xdelta**: 한글패치. 게임 밸런스는 원본 그대로입니다. 보통은 이 파일을 받으면 됩니다.
+- **PSO_EP12Plus_KR_v1.8_Tweak.xdelta**: 한글패치 + 선택형 조정판. 아래 다섯 가지가 원본과 다릅니다.
   - 새 캐릭터의 시작 마그가 DEF 5 대신 POW 5입니다(이미 만든 캐릭터의 마그는 그대로입니다).
-  - 레어 몬스터(힐데베어·랩피·릴리·슬라임·메리카롤 계열) 출현 확률이 1/500에서 1/10로 올라갑니다.
+  - 레어 몬스터(힐데베어·라피·릴리·슬라임·메리카롤 계열) 출현 확률이 1/500에서 1/10로 올라갑니다.
+  - 마그에게 한 번에 줄 수 있는 아이템이 3개에서 7개로 늘어납니다. 다음에 다시 줄 수 있을 때까지의 대기 시간(3분 30초)은 원본 그대로입니다.
+  - 감정사가 무기를 감정하면 속성 수치가 항상 +10%로 나옵니다(원본은 -10%~+10%).
+  - 에피소드 1 엔딩 크레딧의 음악이 디스크에 들어 있는 Lala Version(ENDING_LALA.adx)으로 나옵니다.
 
 저장소에는 제작 소스와 한국어 번역만 공개합니다. 다음 파일은 넣지 않았습니다.
 - 원본 디스크 이미지와 패치를 적용한 디스크 이미지
@@ -77,7 +80,7 @@ Get-FileHash -Algorithm MD5 -LiteralPath '.\Phantasy Star Online Episode I & II 
 
 ### 3. xdelta UI로 적용
 
-1. 릴리즈에서 `PSO_EP12Plus_KR_v1.7.xdelta`를 받습니다.
+1. 릴리즈에서 `PSO_EP12Plus_KR_v1.8.xdelta`를 받습니다.
 2. xdelta3 패치를 지원하는 도구에서 **Apply Patch** 기능을 엽니다.
 3. **Patch**에는 xdelta 파일을, **Source File**에는 해시가 일치하는 원본 `.iso`를 선택합니다.
 4. **Output File**에는 새 파일 이름을 지정합니다(예: `Phantasy Star Online Episode I & II Plus (Japan) (Korean).iso`).
@@ -87,7 +90,7 @@ xdelta는 호환성을 위해 압축 없이 만들었습니다. xdelta 자체는
 ### 명령줄로 적용
 
 ```powershell
-.\xdelta3.exe -d -s '.\Phantasy Star Online Episode I & II Plus (Japan).iso' '.\PSO_EP12Plus_KR_v1.7.xdelta' '.\Phantasy Star Online Episode I & II Plus (Japan) (Korean).iso'
+.\xdelta3.exe -d -s '.\Phantasy Star Online Episode I & II Plus (Japan).iso' '.\PSO_EP12Plus_KR_v1.8.xdelta' '.\Phantasy Star Online Episode I & II Plus (Japan) (Korean).iso'
 ```
 
 ### 4. 게임 실행
@@ -114,7 +117,7 @@ Dolphin에서 바로 실행하면 됩니다. 메뉴의 **오프라인 게임**�
 
 - Dolphin에서 타이틀, 모드·캐릭터·에피소드 선택, 마을·총독실·체크룸·헌터즈 길드, 라그올 숲 지역 1 전투, 무기점·도구점·감정사, 옵션, 에피소드 2 라보를 확인했습니다. 처음부터 끝까지 이어서 플레이하지는 않았습니다.
 - 오프닝 동영상 자막은 영상 프레임을 디코딩해 확인했습니다. 에뮬레이터 화면 캡처로는 동영상 재생 화면이 찍히지 않아 자막이 나오는 장면 자체는 캡처하지 못했고, 동영상이 끝까지 재생된 뒤 타이틀로 돌아와 게임이 정상 진행되는 것은 확인했습니다.
-- 조정판의 레어 몬스터는 알 래피만 실제 출현을 확인했습니다. 나머지 계열은 같은 방식의 확률 값을 바꿨지만 출현까지 보지는 못했습니다.
+- 조정판의 레어 몬스터는 알 라피만 실제 출현을 확인했습니다. 나머지 계열은 같은 방식의 확률 값을 바꿨지만 출현까지 보지는 못했습니다.
 - 공식 온라인 서버는 종료되었습니다. 온라인 관련 문구도 번역했지만 접속 동작은 확인하지 않았습니다.
 - 실기 GameCube에서의 동작은 확인하지 못했습니다.
 
