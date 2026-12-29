@@ -1,6 +1,6 @@
 """Build patched ISO: python build.py [out.iso]"""
 import os, sys, json, glob, shutil, struct, re
-import kfont, unitxt, qscript, rel, iso, extract
+import kfont, unitxt, qscript, rel, iso, extract, attr5
 
 ROOT = kfont.ROOT
 W = os.path.join(ROOT, 'work')
@@ -140,8 +140,10 @@ def build_files(tr):
         if nb is not None:
             assert len(nb) <= n, ('dol too long', t.decode('cp932'))
             d[a:a + n] = nb + b'\0' * (n - len(nb))
+    attr5.patch_read(d)
     if os.environ.get('TWEAK') == '1':
         tweak_dol(d)
+        attr5.patch_tekker(d)
         files['JudgeItem.rel'] = tweak_judge()
     files['PsoV3.dol'] = bytes(d)
     # symbol chat presets (0x58-byte records, text at +6, max 0x16 bytes)

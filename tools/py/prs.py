@@ -1,7 +1,7 @@
 """Sega PRS compression (decompress + greedy compress)."""
 
 
-def decompress(src, start=0):
+def decompress(src, start=0, limit=None):
     out = bytearray()
     i = start
     st = [0, 0]  # cmd, bits left
@@ -14,7 +14,7 @@ def decompress(src, start=0):
         st[0] >>= 1; st[1] -= 1
         return r
 
-    while True:
+    while limit is None or len(out) < limit:
         if bit():
             out.append(src[i]); i += 1
             continue
