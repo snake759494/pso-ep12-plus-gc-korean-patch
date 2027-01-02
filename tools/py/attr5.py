@@ -4,12 +4,14 @@ An item keeps three (type, value) byte pairs at +6..+11.  A weapon with five att
     +6 = 0x46 (a type the game never uses), +7..+11 = Native, A.Beast, Machine, Dark, Hit (0..100)
 patch_read():  every place that reads the pairs understands both layouts (both builds, so saves can be moved)
 patch_tekker(): the tekker can add the missing attributes (Plus Tweak build only)
-The code goes into two SDK functions nothing refers to."""
+The code goes into a new DOL text section between the stack and the heap (the start of the heap is moved up).
+Do not put it over "unused" functions: movie.rel calls functions of the DOL that the DOL itself never calls."""
 import struct
 from keystone import Ks, KS_ARCH_PPC, KS_MODE_PPC32, KS_MODE_BIG_ENDIAN
 
-READ = 0x803D2B4C, 0x803D2D60
-TEK = 0x803D1430, 0x803D15BC
+CAVE, CAVE_END = 0x805F1940, 0x805F1F40          # old start of the heap, new start
+READ = CAVE, CAVE + 0x380
+TEK = CAVE + 0x380, CAVE_END
 
 READ_ASM = {
     # damage: r29 attacker (pairs at +0x110), r28 target (+0x2e4 = 1/2/4/8), f5 factor
@@ -102,7 +104,19 @@ def _word(d, va, old, new):
     struct.pack_into('>I', d, o, new)
 
 
+def _section(d):
+    if struct.unpack_from('>I', d, 0x90 + 4 * 2)[0]:
+        return
+    d += bytes(-len(d) % 32)
+    for o, v in ((0, len(d)), (0x48, CAVE), (0x90, CAVE_END - CAVE)):
+        struct.pack_into('>I', d, o + 4 * 2, v)          # text section 2
+    d += bytes(CAVE_END - CAVE)
+    # OSInit: OSSetArenaLo((0x805F1928 + 0x1F) & ~0x1F)
+    _word(d, 0x8036F924, 0x3803001F, 0x3803001F + CAVE_END - CAVE)
+
+
 def patch_read(d):
+    _section(d)
     at, end = READ
     for va, (old, src) in READ_ASM.items():
         b = _asm(src, at)
@@ -114,6 +128,7 @@ def patch_read(d):
 
 
 def patch_tekker(d):
+    _section(d)
     at, end = TEK
     b = _asm(TEK_ASM, at)
     assert at + len(b) <= end, hex(at + len(b))

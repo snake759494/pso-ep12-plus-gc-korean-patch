@@ -8,7 +8,7 @@ GameCube 일본판 **판타지 스타 온라인 에피소드 1&2 플러스(PHANT
 - **동영상:** 오프닝 동영상의 일본어 자막 7장면을 지우고 한국어 자막을 같은 위치·크기·페이드 타이밍으로 입혔습니다(서울한강체).
 - **로고:** 타이틀·엔딩·동영상의 로고는 원본(가타카나 포함)을 그대로 두고, 아래 빈 공간에 작은 한국어 부제 "판타지 스타 온라인"을 넣었습니다.
 
-현재 배포판은 **v1.9 (2026-12-29)**입니다.
+현재 배포판은 **v1.10 (2027-01-02)**입니다.
 
 [패치 다운로드](https://github.com/snake759494/pso-ep12-plus-gc-korean-patch/releases/latest) · [기술 설명](docs/TECHNICAL.md) · [재빌드](docs/BUILD.md) · [변경 기록](CHANGELOG.md) · [권리 안내](RIGHTS.md)
 
@@ -16,15 +16,15 @@ GameCube 일본판 **판타지 스타 온라인 에피소드 1&2 플러스(PHANT
 
 릴리즈에는 파일이 세 개 있습니다. xdelta 두 개는 **둘 중 하나만** 원본 ISO에 적용하세요.
 
-- **PSO_EP12Plus_KR_v1.9.xdelta**: 한글패치. 게임 밸런스는 원본 그대로입니다. 보통은 이 파일을 받으면 됩니다.
-- **PSO_EP12Plus_KR_v1.9_Tweak.xdelta**: 한글패치 + 선택형 조정판. 아래 여섯 가지가 원본과 다릅니다.
+- **PSO_EP12Plus_KR_v1.10.xdelta**: 한글패치. 게임 밸런스는 원본 그대로입니다. 보통은 이 파일을 받으면 됩니다.
+- **PSO_EP12Plus_KR_v1.10_Tweak.xdelta**: 한글패치 + 선택형 조정판. 아래 여섯 가지가 원본과 다릅니다.
   - 새 캐릭터의 시작 마그가 DEF 5 대신 POW 5입니다(이미 만든 캐릭터의 마그는 그대로입니다).
   - 레어 몬스터(힐데베어·라피·릴리·슬라임·메리카롤 계열) 출현 확률이 1/500에서 1/10로 올라갑니다.
   - 마그에게 한 번에 줄 수 있는 아이템이 3개에서 7개로 늘어납니다. 다음에 다시 줄 수 있을 때까지의 대기 시간(3분 30초)은 원본 그대로입니다.
   - 감정사가 무기를 감정하면 속성 수치가 항상 +10%로 나옵니다(원본은 -10%~+10%).
   - 감정으로 무기에 붙는 속성이 최대 3가지에서 5가지(Native·A.Beast·Machine·Dark·Hit)로, 속성 합계 최대치가 300%에서 500%로 늘어납니다. 속성이 하나라도 붙은 일반 무기를 감정하면 비어 있는 속성마다 50% 확률로 이미 붙은 속성 중 하나와 같은 수치가 더해집니다.
   - 에피소드 1 엔딩 크레딧의 음악이 디스크에 들어 있는 Lala Version(ENDING_LALA.adx)으로 나옵니다.
-- **PSO_EP12Plus_KR_v1.9_DownloadQuests.zip**: 다운로드 퀘스트 59개를 한글판 메모리 카드 파일로 만들어 주는 윈도우용 도구입니다. 원본 퀘스트는 들어 있지 않고, 실행하면 [백업 저장소](https://github.com/eleriaqueen/psogc-codes-backup)에서 내려받아 변환합니다. 사용법은 [아래](#다운로드-퀘스트)를 보세요.
+- **PSO_EP12Plus_KR_v1.10_DownloadQuests.zip**: 다운로드 퀘스트 59개를 한글판 메모리 카드 파일로 만들어 주는 윈도우용 도구입니다. 원본 퀘스트는 들어 있지 않고, 실행하면 [백업 저장소](https://github.com/eleriaqueen/psogc-codes-backup)에서 내려받아 변환합니다. 사용법은 [아래](#다운로드-퀘스트)를 보세요.
 
 5속성 무기는 두 버전 모두에서 읽을 수 있으므로, 조정판에서 만든 세이브를 기본 한글패치에서 써도 됩니다. v1.8 이하나 원본 게임에서는 5속성 무기의 속성이 제대로 표시되지 않습니다.
 
@@ -50,14 +50,14 @@ GitHub가 자동으로 만드는 Source code ZIP/TAR는 저장소 소스를 압�
 | 원본 형식 | 수정되지 않은 일본판 GameCube 디스크 ISO (1,459,978,240 바이트) |
 | **원본 ISO MD5** | `23384e9d3dd6e28dba39231660d1fcad` |
 | (참고) RVZ로 받은 경우 RVZ MD5 | `d7e1ac6ecaeea57dc1b3c8bfcc886348` |
-| xdelta 파일 크기 | 140,690,738 바이트 |
-| xdelta SHA-256 | `8cbc374346532c679fa31b9ba8d82381ba753aba93ac7b97b2795a691efa751b` |
+| xdelta 파일 크기 | 145,832,884 바이트 |
+| xdelta SHA-256 | `597dc717d0424c1e8335426bab16bd3f77329ec79dcf6905038a1e1c3e94e1d5` |
 | 적용 결과 ISO 크기 | 1,459,978,240 바이트 |
-| 적용 결과 ISO MD5 | `b4df22831838c601766e7fa6eb2f98b5` |
-| 적용 결과 ISO SHA-1 | `af779b215fef44b5a4aeadf780c397ce623ae6e1` |
-| 적용 결과 ISO SHA-256 | `de32061465143c43f66625c21ba53a740e9f0521a13dce0fe5d77d32aff9cf44` |
-| (조정판) xdelta SHA-256 | `e8448d1f683a864210bab1cd9b5b7d318837b64559ba77794a68e80fa68c25ee` |
-| (조정판) 적용 결과 ISO MD5 | `82b09011717251ee32a99a76158281d0` |
+| 적용 결과 ISO MD5 | `a180e51b04ccc3734381250e83254171` |
+| 적용 결과 ISO SHA-1 | `031516484855a5dcfc14e61a4e246d73e1e7ec8a` |
+| 적용 결과 ISO SHA-256 | `4df79c24db1a602cfa73031f2c8b416dd3ba43cccecddc917a4faffbc500b911` |
+| (조정판) xdelta SHA-256 | `f9e81a263140acab7bb5dec06ac6f0fbdb755c770dffbdc1b6e86947be835178` |
+| (조정판) 적용 결과 ISO MD5 | `02c262059643439c18edd1c9f6b6848f` |
 
 원본 게임 파일은 사용자가 직접 준비해야 합니다.
 
@@ -84,7 +84,7 @@ Get-FileHash -Algorithm MD5 -LiteralPath '.\Phantasy Star Online Episode I & II 
 
 ### 3. xdelta UI로 적용
 
-1. 릴리즈에서 `PSO_EP12Plus_KR_v1.9.xdelta`를 받습니다.
+1. 릴리즈에서 `PSO_EP12Plus_KR_v1.10.xdelta`를 받습니다.
 2. xdelta3 패치를 지원하는 도구에서 **Apply Patch** 기능을 엽니다.
 3. **Patch**에는 xdelta 파일을, **Source File**에는 해시가 일치하는 원본 `.iso`를 선택합니다.
 4. **Output File**에는 새 파일 이름을 지정합니다(예: `Phantasy Star Online Episode I & II Plus (Japan) (Korean).iso`).
@@ -94,7 +94,7 @@ xdelta는 호환성을 위해 압축 없이 만들었습니다. xdelta 자체는
 ### 명령줄로 적용
 
 ```powershell
-.\xdelta3.exe -d -s '.\Phantasy Star Online Episode I & II Plus (Japan).iso' '.\PSO_EP12Plus_KR_v1.9.xdelta' '.\Phantasy Star Online Episode I & II Plus (Japan) (Korean).iso'
+.\xdelta3.exe -d -s '.\Phantasy Star Online Episode I & II Plus (Japan).iso' '.\PSO_EP12Plus_KR_v1.10.xdelta' '.\Phantasy Star Online Episode I & II Plus (Japan) (Korean).iso'
 ```
 
 ### 4. 게임 실행
@@ -105,7 +105,7 @@ Dolphin에서 바로 실행하면 됩니다. 메뉴의 **오프라인 게임**�
 
 온라인 서비스 때 내려받던 퀘스트 59개를 한글로 즐길 수 있습니다.
 
-1. `PSO_EP12Plus_KR_v1.9_DownloadQuests.zip`의 압축을 풀고 `convert.bat`을 실행합니다.
+1. `PSO_EP12Plus_KR_v1.10_DownloadQuests.zip`의 압축을 풀고 `convert.bat`을 실행합니다.
 2. 만들어진 `card1`(35개, 229블록) 또는 `card2`(24개, 157블록) 폴더의 `.gci` 파일을 게임 세이브가 있는 일본판 메모리 카드에 넣습니다. 퀘스트 하나는 파일 두 개입니다. 두 폴더는 파일 번호가 겹치므로 한 카드에 섞지 마세요.
 3. 헌터즈 길드 접수대의 의뢰 목록 맨 아래에서 **다운로드 퀘스트**를 고릅니다.
 
